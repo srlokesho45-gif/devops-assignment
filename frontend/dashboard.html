@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+body {
+  font-family: Arial;
+  text-align: center;
+}
+input {
+  margin: 5px;
+  padding: 8px;
+}
+button {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Welcome 🎉</h1>
+<button onclick="logout()">Logout</button>
+
+<h1 id="welcome"></h1>
+
+<script>
+const token = localStorage.getItem("token");
+
+if(token){
+  const data = JSON.parse(atob(token.split('.')[1]));
+  document.getElementById("welcome").innerText =
+    "Welcome " + data.id;
+}
+</script>
+<script>
+function logout(){
+  localStorage.removeItem("token");
+  window.location = "index.html";
+}
+</script>
+
+</body>
+</html>
